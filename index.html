@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rohan’s corner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--desk:#c5d0c2;--win:#fbfbf7;--ink:#1c2230;--mute:#4d5666;--bar:#2c3fb8;--barink:#fff;--acc:#f0cf3f;--field:#fff;--dem:#b3261e;--sup:#1d5fa8;
+--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'IBM Plex Mono',ui-monospace,monospace;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--desk:#121821;--win:#1c2431;--ink:#e8ebf2;--mute:#a3adbf;--bar:#7385f0;--barink:#0f1420;--field:#141b27;--dem:#ff8a80;--sup:#7db8ff;color-scheme:dark}}
+:root[data-theme="dark"]{--desk:#121821;--win:#1c2431;--ink:#e8ebf2;--mute:#a3adbf;--bar:#7385f0;--barink:#0f1420;--field:#141b27;--dem:#ff8a80;--sup:#7db8ff;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:400 16px/1.55 var(--f);background-image:radial-gradient(var(--ink) 0.8px,transparent 0.8px);background-size:22px 22px}
+body::before{content:"";position:fixed;inset:0;background:var(--desk);opacity:.93;z-index:-1}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.menu{display:flex;justify-content:space-between;gap:12px;padding:10px 18px;background:var(--win);border-bottom:2px solid var(--ink);font-weight:600;position:sticky;top:env(safe-area-inset-top,0px);z-index:999}
+.menu span:last-child{font-family:var(--m);font-weight:400;font-size:.85rem}
+main{max-width:1080px;margin:0 auto;padding:28px 18px 110px;display:grid;grid-template-columns:1fr 1fr;gap:28px 26px;align-items:start}
+.win{background:var(--win);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);position:relative}
+.win.wide{grid-column:1/-1}.win[hidden]{display:none}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bar);color:var(--barink);padding:6px 10px;font-weight:600;cursor:grab;touch-action:none;user-select:none}
+.bar:active{cursor:grabbing}.bar div{display:flex;gap:6px}
+.bar button{background:var(--win);color:var(--ink);border:2px solid var(--ink);width:30px;height:30px;display:grid;place-items:center;cursor:pointer;padding:0;font-weight:800;line-height:1}
+.body{padding:18px 20px 20px}.body[hidden]{display:none}
+h1{font:800 clamp(2.3rem,6vw,4.1rem)/.98 var(--f);letter-spacing:-.03em;margin:0 0 14px}
+h2{margin:0;font-size:1.1rem}
+p{margin:0 0 12px;max-width:62ch}
+.mute{color:var(--mute);font-size:.92rem}
+.btn{background:var(--acc);color:#1c2230;border:2px solid var(--ink);padding:7px 14px;font-weight:600;cursor:pointer;min-height:44px}
+.btn.alt{background:var(--field);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.field{width:100%;background:var(--field);border:2px solid var(--ink);padding:9px 10px;min-height:44px}
+label.l{display:block;font-weight:600;margin:10px 0 2px}
+input[type=range]{width:100%;accent-color:var(--bar);min-height:44px}
+.term{font-family:var(--m);font-size:.85rem;background:#10151e;color:#dfe6f3;border:2px solid var(--ink);padding:12px;height:230px;overflow:auto;white-space:pre-wrap}
+.chart{width:100%;height:auto;background:var(--field);border:2px solid var(--ink);display:block}
+.chart text{fill:var(--mute);font:12px var(--f)}
+.read{font-weight:600;min-height:3em}
+.big{font:800 2rem/1.1 var(--f);margin:6px 0}
+ul.plain{list-style:none;margin:8px 0 0;padding:0}
+.chk{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px solid var(--mute)}
+.chk input[type=checkbox]{width:22px;height:22px;margin-top:2px;accent-color:var(--bar);flex:none}
+.chk span{flex:1}.chk.done span{text-decoration:line-through;color:var(--mute)}
+.chk button{background:none;border:0;cursor:pointer;min-width:44px;min-height:44px;font-size:1.1rem}
+.shelf li{padding:8px 0;border-top:1px solid var(--mute)}.shelf b{display:block}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.dock{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--win);border-top:2px solid var(--ink);z-index:999}
+.dock button[aria-pressed="false"]{background:var(--field);color:var(--mute);border-style:dashed}
+.btn{box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.win{transition:box-shadow .12s}.win.lift{box-shadow:10px 10px 0 var(--ink)}
+.h{cursor:grab;touch-action:none}.h.on{cursor:grabbing}
+.h .dot{r:7px;stroke:var(--ink);stroke-width:2;transition:r .12s}.h:hover .dot,.h.on .dot{r:10px}
+.h:focus-visible{outline:none}.h:focus-visible .dot{stroke-width:5}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:760px){main{grid-template-columns:1fr;gap:22px}.twocol{grid-template-columns:1fr}.bar{cursor:default;touch-action:auto}}
+</style>
+</head>
+<body>
+<div class="menu"><span>Rohan’s corner</span><span id="clk"></span></div>
+<main>
+
+<section class="win wide" id="w-hello" aria-labelledby="t0"><div class="bar"><span id="t0">hello.txt</span></div>
+<div class="body">
+<h1>You’ve found my desk.</h1>
+<p>I’m Rohan. Economics, code, the universe and good stories all pull at me, and I haven’t picked one. Nothing here is finished, and that’s fine.</p>
+<p class="mute">Drag windows around on a big screen, close them, bring them back from the dock below, and talk to the scratchpad. Each window is a small experiment.</p>
+</div></section>
+
+<section class="win" id="w-market" aria-labelledby="t1"><div class="bar"><span id="t1">market.app</span></div>
+<div class="body">
+<p>Economics is what I like most: nobody sets the price, yet it lands somewhere. Grab a dot and drag it.</p>
+<svg id="ch" class="chart" viewBox="0 0 300 176" role="group" aria-label="Supply and demand chart. Drag the red dot, the blue dot or the price dot to move the lines.">
+<line x1="30" y1="150" x2="285" y2="150" stroke="var(--ink)" stroke-width="2"/><line x1="30" y1="8" x2="30" y2="150" stroke="var(--ink)" stroke-width="2"/>
+<text x="285" y="170" text-anchor="end">Quantity</text><text x="36" y="16">Price</text>
+<rect id="gap" height="10" fill="var(--acc)" stroke="var(--ink)" stroke-width="1.5" visibility="hidden"/>
+<line id="ld" stroke="var(--dem)" stroke-width="3"/><line id="ls" stroke="var(--sup)" stroke-width="3"/>
+<line id="lp" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4" visibility="hidden"/>
+
+<circle id="eq" r="5" fill="var(--acc)" stroke="var(--ink)" stroke-width="2"/>
+<g class="h" id="hd" tabindex="0" role="slider" aria-label="Demand" aria-valuemin="-30" aria-valuemax="30" aria-valuenow="0"><circle r="20" fill="transparent"/><circle class="dot" fill="var(--dem)"/><text x="16" y="-12" style="fill:var(--dem)">Demand</text></g>
+<g class="h" id="hs" tabindex="0" role="slider" aria-label="Cost of making it" aria-valuemin="-30" aria-valuemax="30" aria-valuenow="0"><circle r="20" fill="transparent"/><circle class="dot" fill="var(--sup)"/><text x="-16" y="-12" text-anchor="end" style="fill:var(--sup)">Supply</text></g>
+<g class="h" id="hp" tabindex="0" role="slider" aria-label="Fixed price" aria-valuemin="10" aria-valuemax="110" aria-valuenow="50" visibility="hidden"><circle r="20" fill="transparent"/><circle class="dot" fill="var(--acc)"/></g>
+</svg>
+<div class="row"><button type="button" class="btn alt" id="cap" aria-pressed="false">Fix the price</button><button type="button" class="btn alt" id="rs">Reset</button></div>
+<p class="read" id="rd" aria-live="polite"></p>
+</div></section>
+
+<section class="win" id="w-term" aria-labelledby="t2"><div class="bar"><span id="t2">scratchpad</span></div>
+<div class="body">
+<p>I’d rather shape a system than live with its defaults. Ask this one something. Arrow up repeats old commands.</p>
+<div class="term" id="out" role="log" aria-live="polite">type help to see what it knows.</div>
+<form id="tf"><label class="l" for="ti">Command</label><div class="row" style="margin-top:0"><input class="field" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" style="flex:1;min-width:0" placeholder="help"><button class="btn" type="submit">Run</button></div></form>
+<div class="row" id="qk"></div>
+</div></section>
+
+<section class="win" id="w-scale" aria-labelledby="t3"><div class="bar"><span id="t3">scale.exe</span></div>
+<div class="body">
+<p>Physics gets strange at both ends of the ruler, and I want to know why the rules change. Slide from the very small to the very large.</p>
+<label class="l" for="sc">Size of the thing</label>
+<input id="sc" type="range" min="0" max="7" step="1" value="2">
+<div class="big" id="sn"></div><p id="sdsc" class="mute" aria-live="polite"></p>
+</div></section>
+
+<section class="win" id="w-shelf" aria-labelledby="t4"><div class="bar"><span id="t4">shelf</span></div>
+<div class="body"><div class="twocol">
+<div><h2>Stories that stayed</h2>
+<p class="mute">I want clues that matter later and people who change.</p>
+<ul class="plain shelf">
+<li><b>Attack on Titan, 86</b>Early details that pay off hard.</li>
+<li><b>Mushoku Tensei</b>Worldbuilding with a long arc.</li>
+<li><b>Kaguya-sama, Horimiya, Oregairu</b>Sharp banter and romance that feels earned.</li></ul></div>
+<div><h2>Queue</h2><p class="mute">Tick what I’ve finished.</p><ul class="plain" id="q"></ul></div>
+</div></div></section>
+
+<section class="win wide" id="w-todo" aria-labelledby="t5"><div class="bar"><span id="t5">unfinished.txt</span></div>
+<div class="body">
+<p>My ideas outrun my follow-through. This list is the honest version of that. Tick things off, add your own, and see if it ever empties.</p>
+<ul class="plain" id="todo"></ul>
+<form id="nf"><label class="l" for="ni">Add something to finish</label><div class="row" style="margin-top:0"><input class="field" id="ni" maxlength="100" autocomplete="off" style="flex:1;min-width:0"><button class="btn" type="submit">Add</button></div></form>
+</div></section>
+
+</main>
+<nav class="dock" id="dock" aria-label="Windows"></nav>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function tick(){try{$("#clk").textContent=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date())+" IST"}catch(e){}}
+tick();setInterval(tick,30000);
+
+/* windows: collapse, close, drag, dock */
+var z=10,W={},names={hello:"hello",market:"market",term:"scratchpad",scale:"scale",shelf:"shelf",todo:"unfinished"},dock=$("#dock");
+function wide(){return matchMedia("(min-width:761px)").matches}
+function front(w){w.style.zIndex=++z}
+function show(k,go){var w=W[k].w;w.hidden=false;W[k].b.setAttribute("aria-pressed","true");front(w);if(go)w.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"})}
+Object.keys(names).forEach(function(k){
+var w=$("#w-"+k),bar=w.querySelector(".bar"),body=w.querySelector(".body"),x=0,y=0,sx,sy,drag=false;
+var box=document.createElement("div"),mn=document.createElement("button"),cl=document.createElement("button");
+mn.type=cl.type="button";mn.textContent="–";cl.textContent="×";
+mn.setAttribute("aria-label","Collapse "+names[k]);mn.setAttribute("aria-expanded","true");cl.setAttribute("aria-label","Close "+names[k]);
+if(k!=="hello"){box.appendChild(mn);box.appendChild(cl);bar.appendChild(box)}
+var b=document.createElement("button");b.type="button";b.className="btn";b.textContent=names[k];b.setAttribute("aria-pressed","true");dock.appendChild(b);
+W[k]={w:w,b:b};
+mn.addEventListener("click",function(){var h=!body.hidden;body.hidden=h;mn.setAttribute("aria-expanded",String(!h));mn.textContent=h?"+":"–"});
+cl.addEventListener("click",function(){w.hidden=true;b.setAttribute("aria-pressed","false");b.focus()});
+b.addEventListener("click",function(){if(w.hidden)show(k,true);else{front(w);w.scrollIntoView({block:"center",behavior:"auto"})}});
+w.addEventListener("pointerdown",function(){front(w)});
+bar.addEventListener("pointerdown",function(e){if(e.target.closest("button")||!wide())return;drag=true;w.classList.add("lift");sx=e.clientX-x;sy=e.clientY-y;bar.setPointerCapture(e.pointerId)});
+bar.addEventListener("pointermove",function(e){if(!drag)return;x=e.clientX-sx;y=e.clientY-sy;w.style.transform="translate("+x+"px,"+y+"px)"});
+["pointerup","pointercancel"].forEach(function(n){bar.addEventListener(n,function(){drag=false;w.classList.remove("lift")})});
+});
+
+/* market: demand P=100+d-Q, supply P=20+c+Q. Drag the dots. */
+var svg=$("#ch"),st={d:0,c:0,p:50,cap:false},cu={d:0,c:0,p:50},rm=matchMedia("(prefers-reduced-motion:reduce)").matches,raf=0;
+function X(q){return 30+q*2.4}function Y(p){return 150-p*1.15}
+function cl(v,a,b){return Math.max(a,Math.min(b,v))}
+function set(id,a){var e=$(id);for(var k in a)e.setAttribute(k,a[k])}
+function draw(){var d=cu.d,c=cu.c,P=cu.p,v=st.cap?"visible":"hidden";
+set("#ld",{x1:X(0),y1:Y(100+d),x2:X(100),y2:Y(d)});set("#ls",{x1:X(0),y1:Y(20+c),x2:X(100),y2:Y(120+c)});
+var q=(80+d-c)/2;set("#eq",{cx:X(q),cy:Y(20+c+q)});
+set("#hd",{transform:"translate("+X(20)+" "+Y(80+d)+")"});set("#hs",{transform:"translate("+X(70)+" "+Y(90+c)+")"});
+
+set("#hp",{transform:"translate("+X(95)+" "+Y(P)+")",visibility:v});set("#lp",{x1:30,x2:285,y1:Y(P),y2:Y(P),visibility:v});
+var qd=Math.max(0,100+d-P),qs=Math.max(0,P-20-c);set("#gap",{x:X(Math.min(qd,qs)),width:Math.abs(X(qd)-X(qs)),y:Y(P)-5,visibility:v})}
+function read(){var d=st.d,c=st.c,q=(80+d-c)/2,p=20+c+q,t;
+if(st.cap){var P=Math.round(st.p),qd=Math.max(0,100+d-st.p),qs=Math.max(0,st.p-20-c);
+t=qd>qs+.5?"Price fixed at ₹"+P+": buyers want "+Math.round(qd)+", sellers offer "+Math.round(qs)+". Shortage of "+Math.round(qd-qs)+".":qs>qd+.5?"Price fixed at ₹"+P+": sellers offer "+Math.round(qs)+", buyers want "+Math.round(qd)+". Surplus of "+Math.round(qs-qd)+".":"Price fixed at ₹"+P+", right where the market would put it."}
+else t="Left alone, the price settles at ₹"+Math.round(p)+" and about "+Math.round(q)+" units sell.";
+$("#rd").textContent=t;set("#hd",{"aria-valuenow":Math.round(d)});set("#hs",{"aria-valuenow":Math.round(c)});set("#hp",{"aria-valuenow":Math.round(st.p)})}
+function kick(){cancelAnimationFrame(raf);if(rm){cu.d=st.d;cu.c=st.c;cu.p=st.p;draw();return}
+(function f(){var m=0;["d","c","p"].forEach(function(k){var dv=st[k]-cu[k];cu[k]+=dv*.5;m=Math.max(m,Math.abs(dv))});
+if(m<.05){cu.d=st.d;cu.c=st.c;cu.p=st.p;draw();return}draw();raf=requestAnimationFrame(f)})()}
+function grab(id,f,off,lo,hi){var g=$(id);
+g.addEventListener("pointerdown",function(e){e.preventDefault();g.setPointerCapture(e.pointerId);g.classList.add("on")});
+g.addEventListener("pointermove",function(e){if(!g.classList.contains("on"))return;var pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;var s=pt.matrixTransform(svg.getScreenCTM().inverse());st[f]=cl((150-s.y)/1.15-off,lo,hi);read();kick()});
+["pointerup","pointercancel"].forEach(function(n){g.addEventListener(n,function(){g.classList.remove("on")})});
+g.addEventListener("keydown",function(e){var n=/Up|Right/.test(e.key)?3:/Down|Left/.test(e.key)?-3:0;if(!n)return;e.preventDefault();st[f]=cl(st[f]+n,lo,hi);read();kick()})}
+grab("#hd","d",80,-30,30);grab("#hs","c",90,-30,30);grab("#hp","p",0,10,110);
+var cap=$("#cap");
+cap.addEventListener("click",function(){st.cap=!st.cap;cap.setAttribute("aria-pressed",String(st.cap));cap.textContent=st.cap?"Let the price float":"Fix the price";read();kick()});
+$("#rs").addEventListener("click",function(){st.d=0;st.c=0;st.p=50;st.cap=false;cap.setAttribute("aria-pressed","false");cap.textContent="Fix the price";read();kick()});
+draw();read();
+
+/* terminal */
+var out=$("#out"),hist=[],hi=0;
+function theme(){var cur=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");var n=cur==="dark"?"light":"dark";document.documentElement.dataset.theme=n;return n}
+var C={
+help:function(){return "whoami  econ  setup  learning\nneofetch  ls  theme  open <window>  clear\nThere may be a few hidden ones."},
+whoami:function(){return "Rohan. Commerce student, most into economics, still deciding what comes after school."},
+econ:function(){return "Economics is the part of commerce I like most. I want to know why prices, incentives and scarcity do what they do. Try open market."},
+setup:function(){return "Linux distros, desktop environments, a Hackintosh experiment, PC hardware. If I can customise it, I will."},
+learning:function(){return "Excel first, then Python and data analytics. Long-term question: how does AI change finance?"},
+neofetch:function(){return "rohan@corner\n------------\nOS: a desk in a browser\nShell: scratchpad\nTheme: "+(document.documentElement.dataset.theme||"system")+"\nInterests: economics, code, cosmos, stories\nProjects finished: working on it"},
+ls:function(){return Object.keys(names).map(function(k){return names[k]}).join("  ")},
+theme:function(){return "Switched to "+theme()+" mode."},
+open:function(a){var k=Object.keys(names).filter(function(k){return k===a||names[k]===a})[0];if(!k)return "Nothing called that. Try ls.";show(k,true);return "Opened "+names[k]+"."},
+clear:function(){out.textContent="";return null}};
+var H={vim:"You’re in vim now. Press Esc, then type :q to leave. You’re welcome.",exit:"There’s nowhere else to go. This is the whole site.",rm:"Nice try. This desk is read-only for strangers.",ping:"pong. Latency to my attention span: variable."};
+function run(raw){var p=raw.trim().toLowerCase().split(/\s+/),k=p[0];if(!k)return;hist.push(raw);hi=hist.length;
+var r;if(k==="sudo")r="Permission denied. Discipline can’t be installed with a package manager.";
+else if(H[k])r=H[k];else if(C[k])r=C[k](p[1]);else r="No such command. Try help.";
+if(r!==null)out.textContent+="\n\n$ "+raw.trim()+"\n"+r;out.scrollTop=out.scrollHeight}
+$("#tf").addEventListener("submit",function(e){e.preventDefault();var i=$("#ti");run(i.value);i.value=""});
+$("#ti").addEventListener("keydown",function(e){if(e.key==="ArrowUp"&&hi>0){e.preventDefault();this.value=hist[--hi]}if(e.key==="ArrowDown"){e.preventDefault();hi=Math.min(hi+1,hist.length);this.value=hist[hi]||""}});
+["help","econ","neofetch","theme"].forEach(function(c){var b=document.createElement("button");b.type="button";b.className="btn alt";b.textContent=c;b.addEventListener("click",function(){run(c)});$("#qk").appendChild(b)});
+
+/* scale */
+var S=[["An atom","about 10⁻¹⁰ m. Quantum mechanics rules here, and things stop behaving like tiny balls."],
+["A cell","about 10⁻⁵ m. Too small to see, but big enough that chemistry looks like machinery."],
+["A person","about 1.7 m. The only scale my intuition was built for."],
+["Earth","about 1.3×10⁷ m across. Everything I’ve ever done fits on it."],
+["Earth to Sun","about 1.5×10¹¹ m. Light takes eight minutes to cross it."],
+["A light-year","about 9.5×10¹⁵ m. The nearest star is over four of them away."],
+["The Milky Way","about 10²¹ m across. Gravity is in charge now."],
+["Observable universe","about 9×10²⁶ m. The edge is how far light has had time to travel."]];
+function sr(){var v=+$("#sc").value;$("#sn").textContent=S[v][0];$("#sdsc").textContent=S[v][1]}
+$("#sc").addEventListener("input",sr);sr();
+
+/* queue */
+var Q=load("rc_q",{}),q=$("#q");
+["The Apothecary Diaries","Frieren","Re:Zero","Code Geass"].forEach(function(n,i){var li=document.createElement("li");li.className="chk"+(Q[i]?" done":"");
+var cb=document.createElement("input");cb.type="checkbox";cb.id="q"+i;cb.checked=!!Q[i];
+var lab=document.createElement("label");lab.htmlFor=cb.id;lab.textContent=n;var sp=document.createElement("span");sp.appendChild(lab);
+cb.addEventListener("change",function(){Q[i]=cb.checked;li.classList.toggle("done",cb.checked);save("rc_q",Q)});
+li.appendChild(cb);li.appendChild(sp);q.appendChild(li)});
+
+/* unfinished */
+var T=load("rc_t",[{t:"Do the small daily step, not only the big plan",d:false},{t:"Pick one rabbit hole and reach the end of it",d:false},{t:"Turn one idea into something finished",d:false}]),td=$("#todo");
+function tr(){td.textContent="";T.forEach(function(it,i){var li=document.createElement("li");li.className="chk"+(it.d?" done":"");
+var cb=document.createElement("input");cb.type="checkbox";cb.checked=it.d;cb.id="t"+i;
+var sp=document.createElement("span"),lab=document.createElement("label");lab.htmlFor=cb.id;lab.textContent=it.t;sp.appendChild(lab);
+var x=document.createElement("button");x.type="button";x.textContent="×";x.setAttribute("aria-label","Remove "+it.t);
+cb.addEventListener("change",function(){it.d=cb.checked;save("rc_t",T);tr()});
+x.addEventListener("click",function(){T.splice(i,1);save("rc_t",T);tr()});
+li.appendChild(cb);li.appendChild(sp);li.appendChild(x);td.appendChild(li)})}
+$("#nf").addEventListener("submit",function(e){e.preventDefault();var v=$("#ni").value.trim();if(!v)return;T.push({t:v,d:false});save("rc_t",T);$("#ni").value="";tr()});
+tr();
+})();
+</script>
+</body>
+</html>
